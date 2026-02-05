@@ -1,0 +1,60 @@
+# ===============================================
+# 🚀 Diafat Khulud - Backend Dockerfile
+# PHP 8.2 + Apache + MySQL Extensions
+# ===============================================
+
+FROM php:8.2-apache
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    git \
+    curl \
+    libpng-dev \
+    libonig-dev \
+    libxml2-dev \
+    libzip-dev \
+    zip \
+    unzip \
+    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Enable Apache modules
+RUN a2enmod rewrite headers
+
+# Install Composer globally
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
+# Set working directory
+WORKDIR /var/www/html
+
+# Copy composer files first
+COPY php-server/composer.json php-server/composer.lock ./
+
+# Install PHP dependencies
+RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
+
+# Copy application files
+COPY php-server/ .
+
+# Run composer dump-autoload after copying all files
+RUN composer dump-autoload --optimize --no-interaction
+
+# Create uploads directory
+RUN mkdir -p /var/www/html/public/uploads && chmod 777 /var/www/html/public/uploads
+
+# Set permissions
+RUN chown -R www-data:www-data /var/www/html \
+    && chmod -R 755 /var/www/html
+
+# Apache configuration
+COPY apache.conf /etc/apache2/sites-available/000-default.conf
+
+# Expose port 80
+EXPOSE 80
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+    CMD curl -f http://localhost/api/health || exit 1
+
+CMD ["apache2-foreground"]

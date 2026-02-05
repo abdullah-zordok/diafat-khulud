@@ -10,13 +10,13 @@ export default defineConfig(({ mode }) => {
       host: true, // Listen on all addresses
       strictPort: true,
       proxy: {
-        '/uploads': {
-          target: 'http://localhost:3001',
+        '/api': {
+          target: process.env.BACKEND_URL || 'http://localhost:3001',
           changeOrigin: true,
           secure: false,
         },
-        '/api': {
-          target: 'http://localhost:3001',
+        '/uploads': {
+          target: process.env.BACKEND_URL || 'http://localhost:3001',
           changeOrigin: true,
           secure: false,
         }

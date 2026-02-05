@@ -1,13 +1,13 @@
 <?php return array(
     'root' => array(
         'name' => 'diafat/api',
-        'pretty_version' => 'dev-main',
-        'version' => 'dev-main',
-        'reference' => 'a974a3fc7829575ff11678cd5c6e4fe3dc83973d',
+        'pretty_version' => '1.0.0+no-version-set',
+        'version' => '1.0.0.0',
+        'reference' => null,
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'dev' => true,
+        'dev' => false,
     ),
     'versions' => array(
         'brick/math' => array(
@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'diafat/api' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => 'a974a3fc7829575ff11678cd5c6e4fe3dc83973d',
+            'pretty_version' => '1.0.0+no-version-set',
+            'version' => '1.0.0.0',
+            'reference' => null,
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

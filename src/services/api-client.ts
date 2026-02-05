@@ -6,9 +6,7 @@
  * =========================================================
  */
 
-export const API_BASE_URL = import.meta.env.VITE_API_URL || (typeof window !== 'undefined' && window.location.hostname !== 'localhost'
-    ? '/api'  // Production
-    : 'http://localhost:3001/api'); // Development
+export const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
 export const TOKEN_KEY = 'diafat_auth_token';
 export const ADMIN_TOKEN_KEY = 'diafat_admin_token';
